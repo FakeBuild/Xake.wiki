@@ -59,7 +59,7 @@ fsi.exe build.fsx
 
 > You will need fsi tool in your path. Open Visual Studio Command prompt console which adds path to FSI to PATH. The other option is using mono's fsharpi \(available on linux, osx, and Windows\).
 >
-> The option which does not require installing Mono or Visual Studio is described in [Using Fake to run scripts](/reference/using-fake-to-run-scripts.md).
+> The option which does not require installing Mono or Visual Studio is described in [Using Fake to run scripts](reference-%7C-fake).
 
 ## What the rule and recipe is?
 
@@ -101,7 +101,7 @@ do xake ExecOptions.Default {
     rules [
         "main" <== ["hw.exe"]
         "hw.dll" ..> Csc {CscSettings with Src = !! "util.cs"}
-        "hw.exe" ..> Csc {CscSettings with Src = !! "hw.cs" Ref = !! "hw.dll"}
+        "hw.exe" ..> Csc {CscSettings with Src = !! "hw.cs"; Ref = !! "hw.dll"}
     ]
 }
 ```
@@ -146,4 +146,4 @@ Function `Fileset.toFileList` "executes" the fileset and returns the list of fil
 
 There are many good tools for working with F\#. Under Windows it is Visual Studio, Xamarin Studio is on Windows, OSX, and Linux. These IDEs not only allow to edit script but provide rich debugger, refactoring tools and such.
 
-My favourite environment however is [Visual Studio Code](http://code.visualstudio.com\) and [Ionide ]\(http://ionide.io)plugin. It takes a couple minutes to download and install; and it works everywhere.
+My favourite environment however is [Visual Studio Code](http://code.visualstudio.com) and [Ionide](http://ionide.io) plugin. It takes a couple minutes to download and install; and it works everywhere.
