@@ -1,5 +1,3 @@
-# Introduction
-
 ## Creating simple script
 
 The most simple, but structured script looks as follows:
