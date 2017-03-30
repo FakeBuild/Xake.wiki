@@ -65,7 +65,7 @@ fsi.exe build.fsx
 >
 > The option which does not require installing Mono or Visual Studio is described in [Using Fake to run scripts](/reference/using-fake-to-run-scripts.md).
 
-## What the rule and recipe is? {#what-the-rule-is}
+## What the rule and recipe is?
 
 ### Recipes
 
@@ -112,7 +112,7 @@ do xake ExecOptions.Default {
 
 When build tool meet the Ref pointing to "hw.dll" it looks for rule matching the file name, starts the build step and waits until it completes.
 
-## Filesets defined {#filesets-defined}
+## Filesets defined
 
 Filesets are widely used to define source files, list of library modules. Fileset defines the way to get the list of files, but not the list itself.
 
@@ -146,7 +146,7 @@ See some
 
 Function `Fileset.toFileList` "executes" the fileset and returns the list of files.
 
-## Editing the script {#editing-the-script}
+## Editing the script
 
 There are many good tools for working with F\#. Under Windows it is Visual Studio, Xamarin Studio is on Windows, OSX, and Linux. These IDEs not only allow to edit script but provide rich debugger, refactoring tools and such.
 
