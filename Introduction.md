@@ -1,7 +1,3 @@
----
-description: Introductive tutorial for XAKE build tool.
----
-
 # Introduction
 
 ## Creating simple script
