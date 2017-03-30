@@ -1,6 +1,6 @@
 # Summary
 
-* [About](About)
+* [About](Home)
 
 ## Introduction
 
