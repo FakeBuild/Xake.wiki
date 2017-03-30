@@ -1,18 +1,18 @@
 # Summary
 
-* [About](README.md)
+* [About](README)
 
 ## Introduction
 
-* [Creating simple script](Introduction.md#creating-simple-script)
-* [Running the first build](Introduction.md#running-your-script)
-* [What the rule and recipe is?](Introduction.md#what-the-rule-is)
-* [Filesets defined](Introduction.md#filesets-defined)
-* [Editing the script](Introduction.md#editing-the-script)
+* [Creating simple script](Introduction#creating-simple-script)
+* [Running the first build](Introduction#running-your-script)
+* [What the rule and recipe is?](Introduction#what-the-rule-is)
+* [Filesets defined](Introduction#filesets-defined)
+* [Editing the script](Introduction#editing-the-script)
 
 ## Reference
 
-* [Configure your project and CI](reference/integration.md)
+* [Configure your project and CI](reference | integration)
 * [Defining filesets](reference/filesets.md)
 * [Recipe computation](reference/recipe.md)
 * [Declaring the rules](reference/rules.md)
