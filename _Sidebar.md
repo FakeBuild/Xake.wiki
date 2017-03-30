@@ -13,25 +13,25 @@
 ## Reference
 
 * [Configure your project and CI](Reference-%7C-Integration)
-* [Defining filesets](reference/filesets.md)
-* [Recipe computation](reference/recipe.md)
-* [Declaring the rules](reference/rules.md)
-* [Error handling and exceptions](reference/exceptions.md)
-* [Script and environment settings](reference/settings.md)
-* [Defining dependencies](reference/deps.md)
-* [Command line interface \(CLI\)](reference/cli.md)
-* [Writing cross-platform scripts](reference/xplat.md)
+* [Defining filesets](reference-%7C-filesets)
+* [Recipe computation](reference-%7C-recipe)
+* [Declaring the rules](reference-%7C-rules)
+* [Error handling and exceptions](reference-%7C-exceptions)
+* [Script and environment settings](reference-%7C-settings)
+* [Defining dependencies](reference-%7C-deps)
+* [Command line interface \(CLI\)](reference-%7C-command-line)
+* [Writing cross-platform scripts](reference-%7C-xplat)
 
 ### Tasks/Functions
 
-* [Build-in functions](reference/inner-functions.md)
+* [Build-in functions](tasks-%7C-inner-functions)
 * .NET tasks
-    * [Csc](tasks/csc.md)
-    * [Fsc](tasks/fsc.md)
-    * [Msbuild](tasks/msbuild.md)
+    * [Csc](Tasks-%7C-Csc)
+    * [Fsc](Tasks-%7C-Fsc)
+    * [Msbuild](tasks-%7C-msbuild)
 * File system tasks
-    * [Cp](tasks/cp.md)
-    * [Rm](tasks/rm.md)
+    * [Cp](tasks-%7C-cp)
+    * [Rm](tasks-%7C-rm)
 * Other
-    * [System](tasks/system.md)
+    * [System](tasks-%7C-system)
     * ...
