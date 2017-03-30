@@ -1,6 +1,6 @@
 # Summary
 
-* [About](README)
+* [About](About)
 
 ## Introduction
 
