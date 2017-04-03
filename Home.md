@@ -29,7 +29,7 @@ do xakeScript {
             let! envver = getEnv "VER"
             let ver = envver |> function | Some x -> x | _ -> "v0.1"
 
-            do! writeText (sprintf """namespace App {const string Ver = "%s"}""" ver)
+            do! writeText (sprintf """static class App {const string Ver = "%s";}""" ver)
         }
     ]
 }
