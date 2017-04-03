@@ -31,7 +31,7 @@
     * [Msbuild](tasks-%7C-msbuild)
 * File system tasks
     * [Cp](tasks-%7C-cp)
-    * [Rm](tasks-%7C-rm)
+    * [Del/Rm](tasks-%7C-del)
 * Other
     * [System](tasks-%7C-system)
     * ...
