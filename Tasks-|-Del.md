@@ -15,8 +15,10 @@ Deletes individual files, folders and filesets.
     }
 ```
 
-Command is available in common and simplified syntax:
+Command is available via both common and simplified syntax:
 ```fsharp
+using Xake.Tasks.File
+...
 do! Del {RmArgs.Default with file = "samplefile"}
 /// or simplified syntax:
 do! del {file "samplefile"}
