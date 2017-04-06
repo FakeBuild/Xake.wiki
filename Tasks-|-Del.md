@@ -17,7 +17,7 @@ Deletes individual files, folders and filesets.
 
 Command is available via both common and simplified syntax:
 ```fsharp
-using Xake.Tasks.File
+open Xake.Tasks.File
 ...
 do! Del {RmArgs.Default with file = "samplefile"}
 /// or simplified syntax:
