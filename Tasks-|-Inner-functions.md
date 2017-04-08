@@ -8,7 +8,29 @@ Prints the message to output log. The message is printed if output verbosity lev
 do! trace Level.Info "Using csc compiler version %s" "1.0"
 ```
 
-## need [targets]
+## getTargetFile, getTargetFullName
+
+`getTargetFile` returns the File of the currently executing target. `getTargetFullName` return full name of that file.
+
+```fsharp
+let! targetFileName = getTargetFullName()
+do! trace Level.Info "Compiling %s..." targetFileName
+```
+
+## getRuleMatch
+
+Get the matched part of the target file.
+
+See the part of the file name is put in brackets and supplied a group name "root":
+
+```fsharp
+"(root:*).exe" ..> recipe {
+    let! name = getRuleMatch "root"
+    do! csc {src (!!(name + ".cs") ++ "ver.cs")}
+}
+```
+
+## need [targets], needFiles
 
 `need` function is widely used internally and it is a key element for dependency tracking. Calling `need` ensures the requested files are built according to rules.
 The action is paused until all dependencies are resolved and built.
@@ -16,6 +38,8 @@ The action is paused until all dependencies are resolved and built.
 ```fsharp
 do! need ["bin/app.exe"; "bin/app.exe.config"]
 ```
+
+`needFiles` function is similar but it accepts list of File objects instead of strings.
 
 ## getCtxOptions
 
