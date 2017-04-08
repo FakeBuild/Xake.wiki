@@ -43,6 +43,8 @@ The following command will flatten the file list.
 do! copy {dir "bin"; todir "deploy"; flatten}
 ```
 
+> `flatten` is explicitly set to `true` if `file` is specified.
+
 ## Using fileset
 
 Using fileset is the most flexible way to define `Copy` behavior.
