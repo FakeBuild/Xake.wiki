@@ -3,7 +3,7 @@
 
 Deletes individual files, folders and filesets.
 
-> Eventually `rm` alias will be provided.
+> Also available as `del` task.
 
 `Del` task accepts settings of the RmArgs type:
 ```fsharp
@@ -17,32 +17,32 @@ Deletes individual files, folders and filesets.
 
 Command is available via both common and simplified syntax:
 ```fsharp
-open Xake.Tasks.File
+open Xake.Tasks
 ...
-do! Del {RmArgs.Default with file = "samplefile"}
+do! Rm {RmArgs.Default with file = "samplefile"}
 /// or simplified syntax:
-do! del {file "samplefile"}
+do! rm {file "samplefile"}
 ```
 
 ## Example: delete file
 ```fsharp
-do! del {file "samplefile"}
+do! rm {file "samplefile"}
 ```
 
 The following code deletes file by mask:
 ```fsharp
-do! del {file "temp*.txt"}
+do! rm {file "temp*.txt"}
 ```
 ## Example: delete folder
 The following code will delete folder with all its contents and subfolders:
 ```fsharp
-do! del {dir "a"}
+do! rm {dir "a"}
 ```
 
 ## Example: remove fileset
 
 ```fsharp
-do! del {
+do! rm {
     files (fileset {
         includes "samplefile*"
     })
@@ -53,5 +53,5 @@ do! del {
 
 `verbose` settings instructs command to output each file name while removing file of directory
 ```fsharp
-do! del {dir "a"; verbose}
+do! rm {dir "a"; verbose}
 ```
