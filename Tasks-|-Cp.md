@@ -21,7 +21,7 @@ type CopyArgs = {
 
 Command is available via both common and simplified syntax:
 ```fsharp
-open Xake.Tasks.File
+open Xake.Tasks
 ...
 do! Copy {CopyArgs.Default with file = "bin/*.exe"; todir = "deploy"}
 /// or simplified syntax:
