@@ -29,9 +29,9 @@
     * [Csc](Tasks-%7C-Csc)
     * [Fsc](Tasks-%7C-Fsc)
     * [Msbuild](tasks-%7C-msbuild)
-* File system tasks
+* System tasks
     * [Cp](tasks-%7C-cp)
     * [Del/Rm](tasks-%7C-del)
+    * [Shell](tasks-%7C-shell)
 * Other
-    * [Shell (ex-system)](tasks-%7C-shell)
     * ...
