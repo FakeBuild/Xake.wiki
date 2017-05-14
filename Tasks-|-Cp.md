@@ -1,13 +1,13 @@
-# Copy (copy files) task
+# Cp (copy files) task
 **Requires version 0.10.x**
 
 Copies individual files, folders and filesets to another location.
 
-> Eventually `cp` alias will be provided.
+> there's a `copy` alias for `cp`.
 
-`Copy` task accepts settings of the CopyArgs type:
+`Cp` task accepts settings of the CpArgs type:
 ```fsharp
-type CopyArgs = {
+type CpArgs = {
     dir: string
     file: string
     files: Fileset
@@ -23,9 +23,9 @@ Command is available via both common and simplified syntax:
 ```fsharp
 open Xake.Tasks
 ...
-do! Copy {CopyArgs.Default with file = "bin/*.exe"; todir = "deploy"}
+do! Cp {CpArgs.Default with file = "bin/*.exe"; todir = "deploy"}
 /// or simplified syntax:
-do! copy {file "bin/*.exe"; todir "deploy"}
+do! cp {file "bin/*.exe"; todir "deploy"}
 ```
 
 > `file` argument accepts file masks.
@@ -33,14 +33,14 @@ do! copy {file "bin/*.exe"; todir "deploy"}
 ## Example: copy
 The following code will recursively copy the "bin" directory and its content to "deploy" directory preserving the folder structure:
 ```fsharp
-do! copy {dir "bin"; todir "deploy"}
+do! cp {dir "bin"; todir "deploy"}
 ```
 
 Note: this command will put "bin" under "deploy" like this "deploy/bin/***".
 
 The following command will flatten the file list.
 ```fsharp
-do! copy {dir "bin"; todir "deploy"; flatten}
+do! cp {dir "bin"; todir "deploy"; flatten}
 ```
 
 > `flatten` is explicitly set to `true` if `file` is specified.
@@ -50,7 +50,7 @@ do! copy {dir "bin"; todir "deploy"; flatten}
 Using fileset is the most flexible way to define `Copy` behavior.
 
 ```fsharp
-do! copy {
+do! cp {
     files (fileset {
         basedir "bin"
         includes "*.exe"
@@ -59,5 +59,5 @@ do! copy {
 }
 ```
 
-In this case `copy` also preserves the directory structure, using `basedir` as a root of the structure.
+In this case `cp` also preserves the directory structure, using `basedir` as a root of the structure.
 
