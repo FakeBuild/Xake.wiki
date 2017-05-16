@@ -33,5 +33,6 @@
     * [Cp](tasks-%7C-cp)
     * [Del/Rm](tasks-%7C-rm)
     * [Shell](tasks-%7C-shell)
+    * [Misc file tasks](Tasks-%7C-Misc-file-tasks)
 * Other
     * ...
