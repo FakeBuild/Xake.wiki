@@ -8,18 +8,20 @@ Similarly `rules` directive allows to add multiple rules passed as array. For ex
 do xake ExecOptions.Default {
     rules [
         "main" <== ["hw.exe"]
-        "hw.dll" *> fun exe -> // no need in action because Csc task is an action
+        "hw.dll" ..> recipe {
+          let! exe = getTargetFile()
           do! Csc {
             CscSettings with
               Out = exe
               TargetType = TargetType.Library
               Src = !! "util.cs"
             }
+        }
 
-        "hw.exe" *> fun exe -> action {
+        "hw.exe" ..> recipe {
           do! Csc {
             CscSettings with
-              Out = exe
+              // not defining the output file here, so that Csc will use artifact name (hw.exe in this code)
               Src = !! "hw.cs"
               Ref = !! "hw.dll"
             }
@@ -27,11 +29,36 @@ do xake ExecOptions.Default {
     ]
 }
 ```
-
 The script defines main rule is to build "hw.exe". `<==` operator \(described in reference\) defines a rule which requires other targets to complete. When build tool meet the Ref pointing to hw.dll it looks for rule matching the file name, starts the build step and waits until it completes.
 
-`*>` operator defines a "file rule". The argument is File instance pointing to demanded file. The action block has to produce the file at that location.
+`..>` operator defines a "file rule". The name of the file can be obtained via `getTargetFullName` function within recipe body.
 
 ## File/rule name matching
 
-> TBD
+Rule can be defined either for particular file of for a group files which path name matched the rule mask. For example the following code defines a rule for making any dll assembly from the .cs file with the same name:
+
+```fsharp
+        "*.dll" ..> recipe {
+          let! asm = getTargetFullName()
+          do! Csc {
+            CscSettings with
+              Src = !! (asm <.-> ".cs")
+          }
+        }
+}
+```
+
+Mask can also contain the path fragment such as `"bin/application.exe"` or path mask" `"bin/*/application.exe"` which will define the rule both for "bin/release/application.exe" and "bin/debug/application.exe".
+
+"**" matches nested folders similarly to fileset masks.
+
+## Mask fragments matching
+
+Xake script allows to get part of artifact name by defining matching groups in the rule:
+```fsharp
+rules [`"bin/(releaseType:*)/application.exe"` ..> recipe {
+  let! typ = getRuleMatch "releaseType"
+  // typ will contain "release" for artifact "bin/release/application.exe"
+  ...
+}]
+```
