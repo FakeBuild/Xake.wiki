@@ -18,7 +18,6 @@
 * [Declaring the rules](reference-%7C-rules)
 * [Error handling and exceptions](reference-%7C-exceptions)
 * [Script and environment settings](reference-%7C-settings)
-* [Defining dependencies](reference-%7C-Dependencies)
 * [Command line interface \(CLI\)](reference-%7C-command-line)
 * [Writing cross-platform scripts](reference-%7C-xplat)
 
