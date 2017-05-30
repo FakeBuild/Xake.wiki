@@ -58,7 +58,7 @@ fsi.exe build.fsx
 
 > You will need fsi tool in your path. Open Visual Studio Command prompt console which adds path to FSI to PATH. The other option is using mono's fsharpi \(available on linux, osx, and Windows\).
 >
-> The option which does not require installing Mono or Visual Studio is described in [Using Fake to run scripts](reference-%7C-fake).
+> The option which does not require installing Mono or Visual Studio is described on [integration](Reference-%7C-Integration#using-fake) page.
 
 ## What the rule and recipe is?
 
