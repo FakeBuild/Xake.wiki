@@ -143,6 +143,6 @@ Function `Fileset.toFileList` "executes" the fileset and returns the list of fil
 
 ## Editing the script
 
-There are many good tools for working with F\#. Under Windows it is Visual Studio, Xamarin Studio is on Windows, OSX, and Linux. These IDEs not only allow to edit script but provide rich debugger, refactoring tools and such.
+There are many good tools for working with F\#. Under Windows it is Visual Studio. Xamarin Studio is available on Windows, OSX, and Linux. These IDEs not only allow to edit script but also provide rich debugging and refactoring tools.
 
 My favourite environment however is [Visual Studio Code](http://code.visualstudio.com) and [Ionide](http://ionide.io) plugin. It takes a couple minutes to download and install; and it works everywhere.
