@@ -3,7 +3,7 @@
 Xake is MAKE clone, with an F# programming language as script language. Xake utilizes full power of the F# language to provide clean syntax:
 
 ```fsharp
-#r @"Xake.Core.dll"
+#r @"Xake.dll"
 
 open Xake
 open Xake.Tasks.Dotnet
