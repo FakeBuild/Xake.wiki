@@ -48,7 +48,7 @@ Rule can be defined either for particular file of for a group files which path n
 }
 ```
 
-Mask can also contain the path fragment such as `"bin/application.exe"` or path mask" `"bin/*/application.exe"` which will define the rule both for "bin/release/application.exe" and "bin/debug/application.exe".
+Mask can also contain the path fragment such as `"bin/application.exe"` or path mask `"bin/*/application.exe"` which will define the rule both for "bin/release/application.exe" and "bin/debug/application.exe".
 
 "**" matches nested folders similarly to fileset masks.
 
@@ -62,3 +62,32 @@ rules [`"bin/(releaseType:*)/application.exe"` ..> recipe {
   ...
 }]
 ```
+
+## Named groups vs numbered groups
+
+Function `getRuleMatch` retrieves the value for named group or for numbered group. Numbered groups are 1 based and refer to wildcards (such as `**`, `*` and `?`) in rule pattern.
+
+E.g. for rule pattern `"*/bin/*.exe"` and file `x86/bin/myfile.exe`:
+
+* `getRuleMath "1"` returns "x86" |
+* `getRuleMatch "2"` returns "myfile"
+
+Matching groups can be nested one in another. Group can cross multiple path elements, e.g. `"(releaseType:bin/*)/application.exe"`.
+> Important: `**` behavior in rule pattern behaves differently compared to fileset's `**` wildcard. In rule `**` will not (!) match missing directory structure.
+
+# Multitarget rules
+
+Multitarget rules were added in version 0.12 and allows to define a rule which produces multiple targets. For example C# compiler builds both assembly and xml documentation file.
+
+```fsharp
+["(src:a/**)/bin/*.exe"; "(src:a/**)/bin/*.xml"] *..> recipe {
+    let! [_; xmlfile] = getTargetFiles()
+    let! srcFolder = getRuleMatch "src"
+    do! csc {
+        src !!(srcFolder </> "*.cs")
+        args ["--doc:" + xmlfile.FullName]
+    }
+}
+```
+
+Function `getTargetFiles` returns list of full names of target files, one per pattern in rule definition. `getTargetFullName()` returns name of primary (first in the patterns) target.
