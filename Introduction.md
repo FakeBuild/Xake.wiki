@@ -3,7 +3,7 @@
 The most simple, but structured script looks as follows:
 
 ```fsharp
-#r @"tools/Xake/tools/Xake.Core.dll"  // (1)
+#r @"tools/Xake/tools/Xake.dll"  // (1)
 open Xake                          // (2)
 open Xake.Tasks.Dotnet
 
