@@ -78,7 +78,7 @@ Matching groups can be nested one in another. Group can cross multiple path elem
 
 # Multitarget rules
 
-Multitarget rules were added in version 0.12 and allows to define a rule which produces multiple targets. For example C# compiler builds both assembly and xml documentation file. Rule is triggered if target matches any pattern in rule definition.
+Multitarget rules (were added in version 0.12) allow to define a rule which produces multiple targets. For example C# compiler builds both assembly and xml documentation file. Rule can be triggered by any pattern in rule definition.
 
 ```fsharp
 ["(src:a/**)/bin/*.exe"; "(src:a/**)/bin/*.xml"] *..> recipe {
