@@ -3,9 +3,12 @@
 The most simple, but structured script looks as follows:
 
 ```fsharp
-#r @"tools/Xake/tools/Xake.dll"  // (1)
+#r "paket:
+    nuget Xake ~> 1.1 prerelease
+    nuget Xake.Dotnet ~> 1.1 prerelease //" // (1)
+
 open Xake                          // (2)
-open Xake.Tasks.Dotnet
+open Xake.Dotnet                   // (2.1)
 
 do xakeScript {                    // (3)
     rule("main" <== ["hw.exe"])    // (4)
@@ -15,13 +18,15 @@ do xakeScript {                    // (3)
                 Src = !! "hw.cs"
         }
     })
+
+    rule (FileRule ("greet", recipe { do! trace Info "hello" }))
 }
 ```
 
 Here are we doing the following steps:
 
-1. reference f\# library containing core testing functionality
-2. open Xake namespace, which containd definition of xakeScript and recipe _computation expressions_, Xake.Tasks.Dotnet namespace contains definition for `csc` task
+1. reference f\# libraries containing core functionality and dotnet specific tasks
+2. open Xake namespace, which contains definition of xakeScript and recipe _computation expressions_, Xake.Dotnet namespace contains definition for `Csc` task
 3. define a "main" function of the build script
 4. add the rule for "main" target \(the default one in case targets are not defined in parameters\) which demands "hw.exe" file
 5. define the rule for "hw.exe" target
