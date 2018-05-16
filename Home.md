@@ -3,33 +3,36 @@
 Xake is MAKE clone, with an F# programming language as script language. Xake utilizes full power of the F# language to provide clean syntax:
 
 ```fsharp
-#r @"Xake.dll"
+#r "paket:
+    nuget Xake ~> 1.1 prerelease
+    nuget Xake.Dotnet ~> 1.1 prerelease //"
+
+#if !FAKE
+  #load ".fake/project-example.fsx/intellisense.fsx"
+#endif
 
 open Xake
-open Xake.Tasks.Dotnet
-open Xake.Tasks.File
+open Xake.Tasks
+open Xake.Dotnet
+
+let srcPath = "project-example-src"
 
 do xakeScript {
     rules [
-        "main" <== ["hw.exe"]
-        "hw.dll" ..> csc {src !! "util.cs"}
+        "main" <== ["out/hw.exe"]
+        "out/hw.dll" ..> csc {src (!! "util.cs" @@ srcPath)}
 
-        "hw.exe" ..> csc {
+        "out/hw.exe" ..> csc {
             target TargetType.Exe
-            src !! "hw.cs"
-            ref !! "hw.dll"
+            src (!! "hw.cs" ++ "ver.cs" @@ srcPath)
+            ref !! "out/hw.dll"
         }
 
-        "(name:*).exe" ..> recipe {
-            let! name = getRuleMatch "name"
-            do! csc {src (!!(name + ".cs") ++ "ver.cs")}
-        }
-
-        "ver.cs" ..> recipe {
-            let! envver = getEnv "VER"
+        srcPath </> "ver.cs" ..> recipe {
+            let! envver = getVar "VER"
             let ver = envver |> Option.defaultValue "v0.1"
-
-            do! writeText (sprintf """static class App {const string Ver = "%s";}""" ver)
+            do! trace Message "Updating version number to `%s`" ver
+            do! writeText (sprintf """// static class App {const string Ver = "%s";}""" ver)
         }
     ]
 }
