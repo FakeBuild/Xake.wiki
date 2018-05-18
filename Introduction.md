@@ -1,3 +1,5 @@
+> The file is created for 0.xx version of xake and is now being rewritten for xake 1.x which targets netcore as primary environment. Bootstrap code will change while the other things are left intact.
+
 ## Creating simple script
 
 The most simple, but structured script looks as follows:
